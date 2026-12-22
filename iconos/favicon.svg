@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Autos R">
+  <rect x="2" y="2" width="60" height="60" rx="4" fill="#171a1d"/>
+  <path d="M13 46 26 17h12l13 29H39l-2-6H27l-2 6Zm17-15h4l-2-6Z" fill="#f5f6f7"/>
+  <path d="M45 17h7c8 0 11 7 6 13 4 2 4 7 6 16H52c-1-7-2-10-5-10h-2l-3 10H31Zm4 8-2 5h4c3 0 4-5 1-5Z" fill="#b51f2e"/>
+</svg>
