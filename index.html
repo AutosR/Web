@@ -1,0 +1,304 @@
+<!doctype html>
+<html lang="es-CO">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#171a1d">
+  <meta name="description" content="Encuentra tu próximo carro con la asesoría de Autos R. Explora el inventario, consulta opciones de financiación y recibe acompañamiento en Colombia.">
+  <meta name="robots" content="index,follow,max-image-preview:large">
+  <link rel="canonical" href="https://autosr-da29f.web.app/">
+  <link rel="icon" href="iconos/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="image" href="fotos/portada.webp" fetchpriority="high">
+  <link rel="stylesheet" href="estilos.css">
+  <title>Autos R | Compra tu próximo carro con confianza</title>
+  <script type="application/ld+json" id="datosseo">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoDealer",
+    "name": "Autos R",
+    "url": "https://autosr-da29f.web.app/",
+    "description": "Asesoría para la compra y venta de vehículos en Colombia, con acompañamiento en peritaje, traspaso, retoma y financiación.",
+    "areaServed": {
+      "@type": "Country",
+      "name": "Colombia"
+    }
+  }
+  </script>
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <a class="salto" href="#contenido">Saltar al contenido</a>
+
+  <header class="cabecera">
+    <div class="contenedor cabecerainterior">
+      <a class="marca" href="#inicio" aria-label="Autos R, ir al inicio"><span>Autos</span><strong>R</strong></a>
+      <button class="botonmenu" id="botonmenu" type="button" aria-expanded="false" aria-controls="menu" aria-label="Abrir menú">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="navegacion" id="menu" aria-label="Navegación principal">
+        <a href="#inicio">Inicio</a>
+        <a href="#catalogo">Ver catálogo</a>
+        <a href="#respaldo">Respaldo</a>
+        <a href="#ubicacion">Ubicación</a>
+        <a href="#contacto">Contacto</a>
+      </nav>
+      <a class="boton botonpequeno botonprincipal enlacowhatsapp" href="#contacto" id="whatsappcabecera">WhatsApp</a>
+    </div>
+  </header>
+
+  <main id="contenido">
+    <section class="portada" id="inicio" aria-labelledby="tituloprincipal">
+      <img class="portadafoto" src="fotos/portada.webp" alt="Fotografía ambiental de un SUV gris grafito frente a una arquitectura contemporánea. No corresponde a un vehículo publicado en el catálogo." fetchpriority="high" decoding="async">
+      <div class="portadasombra"></div>
+      <div class="contenedor portadacontenido">
+        <div class="portadatexto" data-entrada>
+            <h1 id="tituloprincipal">Tu próximo carro, con claridad desde el primer kilómetro.</h1>
+          <p>Explora opciones, recibe asesoría y avanza con información clara.</p>
+          <a class="boton botonprincipal" href="#catalogo">Ver catálogo</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="catalogoseccion seccion" id="catalogo" aria-labelledby="titulocatalogo">
+      <div class="contenedor">
+        <div class="encabezadoseccion" data-entrada>
+          <h2 id="titulocatalogo">Un carro que sí encaje contigo.</h2>
+          <p>Busca por marca, precio, año o transmisión. Los resultados se actualizan desde el archivo de inventario.</p>
+        </div>
+
+        <form class="filtros" id="filtros" autocomplete="off">
+          <div class="campo campobusqueda">
+            <label for="busqueda">Marca, línea o ciudad</label>
+            <input id="busqueda" name="busqueda" type="search" placeholder="Ej. Toyota, Corolla o Bucaramanga" disabled>
+          </div>
+          <div class="campo">
+            <label for="filtroprecio">Precio máximo</label>
+            <select id="filtroprecio" name="filtroprecio" disabled>
+              <option value="">Cualquier precio</option>
+              <option value="50000000">Hasta $50 millones</option>
+              <option value="80000000">Hasta $80 millones</option>
+              <option value="120000000">Hasta $120 millones</option>
+              <option value="180000000">Hasta $180 millones</option>
+              <option value="250000000">Hasta $250 millones</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="filtroanio">Año o modelo</label>
+            <select id="filtroanio" name="filtroanio" disabled>
+              <option value="">Todos los años</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="filtrotransmision">Transmisión</label>
+            <select id="filtrotransmision" name="filtrotransmision" disabled>
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <div class="campo">
+            <label for="filtromarca">Marca</label>
+            <select id="filtromarca" name="filtromarca" disabled>
+              <option value="">Todas</option>
+            </select>
+          </div>
+          <button class="boton botonprincipal botonbuscar" type="submit" disabled>Buscar</button>
+        </form>
+        <div class="resultadocabecera">
+          <p id="contador" aria-live="polite">Estamos preparando el inventario.</p>
+          <button class="enlacetexto" id="limpiarfiltros" type="button" hidden>Limpiar filtros</button>
+        </div>
+        <div class="resultados" id="resultados" aria-live="polite"></div>
+        <div class="vaciado" id="vacio">
+          <div class="vaciamarca" aria-hidden="true">R</div>
+          <div>
+            <h3>Estamos actualizando nuestra vitrina.</h3>
+            <p>Muy pronto encontrarás aquí los vehículos disponibles. Cuéntanos qué estás buscando y te orientamos.</p>
+            <a class="boton botonterciario enlacowhatsapp" href="#contacto" id="whatsappvacio">WhatsApp</a>
+          </div>
+        </div>
+        <p class="mensajeestado" id="mensajeestado" role="status" hidden></p>
+      </div>
+    </section>
+
+    <section class="respaldo seccion" id="respaldo" aria-labelledby="titulorespaldo">
+      <div class="contenedor respaldogrilla">
+        <div class="respaldointro" data-entrada>
+          <h2 id="titulorespaldo">Una buena compra se nota en todo el proceso.</h2>
+          <p>Te acompañamos para que cada decisión tenga información y respaldo.</p>
+          <img class="respaldofoto" src="fotos/peritaje.webp" alt="Imagen ilustrativa de una persona revisando el motor de un vehículo con una lista de verificación." loading="lazy" decoding="async">
+        </div>
+        <div class="beneficios" data-entrada>
+          <article class="beneficio">
+            <div><h3>Peritaje antes de decidir</h3><p>Te orientamos para revisar el estado del vehículo y resolver dudas antes de avanzar.</p></div>
+          </article>
+          <article class="beneficio">
+            <div><h3>Traspaso acompañado</h3><p>Revisamos contigo los pasos y documentos necesarios para un trámite claro.</p></div>
+          </article>
+          <article class="beneficio">
+            <div><h3>Tu carro puede hacer parte del pago</h3><p>Conversamos sobre la recepción de tu vehículo y su posible valor como parte de pago.</p></div>
+          </article>
+          <article class="beneficio">
+            <div><h3>Opciones de financiación</h3><p>Te ayudamos a conocer alternativas sujetas al estudio y las condiciones de cada entidad.</p></div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="proceso seccion" id="proceso" aria-labelledby="tituloproceso">
+      <div class="contenedor">
+        <div class="encabezadoseccion encabezadooscuro" data-entrada>
+          <h2 id="tituloproceso">De la primera pregunta a la entrega.</h2>
+          <p>Un camino sencillo, con información en cada etapa.</p>
+        </div>
+        <div class="procesopasos">
+          <article data-entrada><span>Conversemos</span><h3>Cuéntanos qué necesitas</h3><p>Presupuesto, uso, ciudad y el tipo de vehículo que tienes en mente.</p></article>
+          <article data-entrada><span>Revisemos</span><h3>Compara con criterio</h3><p>Conoce disponibilidad, características, documentos y alternativas de pago.</p></article>
+          <article data-entrada><span>Avancemos</span><h3>Compra con acompañamiento</h3><p>Resuelve dudas y coordina los siguientes pasos antes de cerrar el negocio.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="financiacion seccion" id="financiacion" aria-labelledby="titulofinanciacion">
+      <div class="contenedor financiacioninterior" data-entrada>
+        <div class="financiaciontexto">
+          <h2 id="titulofinanciacion">Que el presupuesto también tenga espacio para elegir.</h2>
+          <p>Revisamos contigo una cuota inicial y las opciones de financiación disponibles para el vehículo que te interesa.</p>
+          <a class="boton botonterciario enlacowhatsapp" href="#contacto" id="whatsappfinanciacion">WhatsApp</a>
+        </div>
+        <img class="financiacionfoto" src="fotos/interior.webp" alt="Imagen ilustrativa del interior de un vehículo, con volante y tablero de instrumentos." loading="lazy" decoding="async">
+      </div>
+    </section>
+
+    <section class="parte seccion" id="parte" aria-labelledby="tituloparte">
+      <div class="contenedor parteinterior" data-entrada>
+        <h2 id="tituloparte">Puede ser el comienzo del siguiente.</h2>
+        <p>En Autos R podemos estudiar la recepción de tu vehículo como parte de pago. Compártenos sus datos para iniciar la valoración.</p>
+        <a class="boton botonterciario enlacowhatsapp" href="#contacto" id="whatsappparte">WhatsApp</a>
+      </div>
+    </section>
+
+    <section class="ubicacion seccion" id="ubicacion" aria-labelledby="tituloubicacion">
+      <div class="contenedor ubicaciongrilla">
+        <div class="ubicaciontexto" data-entrada>
+          <h2 id="tituloubicacion">Hablemos desde donde estés.</h2>
+          <p>Completa la información de tu sede para que tus clientes sepan dónde encontrarte y cómo llegar.</p>
+          <div class="datoscontacto" id="datoscontacto">
+            <p class="dato"><strong>Ciudad</strong><span id="ciudadtexto">Pendiente de configurar</span></p>
+            <p class="dato"><strong>Dirección</strong><span id="direcciontexto">Pendiente de configurar</span></p>
+            <p class="dato"><strong>Teléfono</strong><span id="telefonotexto">Pendiente de configurar</span></p>
+          </div>
+          <a class="enlacetexto" id="enlaceubicacion" href="https://www.google.com/maps" target="_blank" rel="noopener noreferrer" hidden>Abrir ubicación en Google Maps</a>
+        </div>
+        <div class="mapavacio" id="mapavacio" data-entrada>
+          <div class="mapamarca">Autos R</div>
+          <p id="mapatexto">La ubicación aparecerá aquí cuando agregues la dirección en app.js.</p>
+          <a href="https://business.google.com/" target="_blank" rel="noopener noreferrer" class="enlacetexto" id="fichagooglecontacto">Conectar ficha de Google</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="contacto seccion" id="contacto" aria-labelledby="titulocontacto">
+      <div class="contenedor contactogrilla">
+        <div class="contactotexto" data-entrada>
+          <h2 id="titulocontacto">Cuéntanos qué carro estás buscando.</h2>
+          <p>Déjanos tus datos y prepararemos un mensaje para continuar la conversación por WhatsApp.</p>
+          <div class="contactopuntos">
+            <p><strong>Atención personalizada</strong><span>Te ayudamos a definir el siguiente paso.</span></p>
+            <p><strong>Información sin rodeos</strong><span>Resolvemos tus preguntas sobre el vehículo y el proceso.</span></p>
+          </div>
+        </div>
+        <form class="formulario" id="formulario" data-entrada>
+          <div class="campo">
+            <label for="nombre">Nombre</label>
+            <input id="nombre" name="nombre" type="text" autocomplete="name" maxlength="80" required>
+          </div>
+          <div class="campo">
+            <label for="celular">Celular</label>
+            <input id="celular" name="celular" type="tel" autocomplete="tel" inputmode="tel" pattern="[0-9+()\s.-]{7,20}" maxlength="20" required>
+          </div>
+          <div class="campo">
+            <label for="correocontacto">Correo electrónico <span>(opcional)</span></label>
+            <input id="correocontacto" name="correo" type="email" autocomplete="email" maxlength="120">
+          </div>
+          <div class="campo">
+            <label for="consulta">¿Qué vehículo o asesoría necesitas?</label>
+            <textarea id="consulta" name="consulta" rows="4" maxlength="700" required></textarea>
+          </div>
+          <div class="trampa" aria-hidden="true">
+            <label for="sitio">No diligencies este campo</label>
+            <input id="sitio" name="sitio" type="text" tabindex="-1" autocomplete="off">
+          </div>
+          <label class="autorizacion" for="autorizacion"><input id="autorizacion" name="autorizacion" type="checkbox" required><span>Autorizo el tratamiento de mis datos para responder esta solicitud y entiendo que el mensaje se abrirá en WhatsApp, de acuerdo con la <a href="legal.html#privacidad">política de privacidad</a>.</span></label>
+          <button class="boton botonprincipal botonformulario" type="submit">Preparar mensaje</button>
+          <p class="notaformulario">El formulario no guarda ni envía tus datos a un servidor. Abre WhatsApp con el mensaje que revises y decidas enviar.</p>
+          <p class="mensajeformulario" id="estadoformulario" role="status" aria-live="polite"></p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="pie">
+    <div class="contenedor pieprincipal">
+      <a class="marca marcapie" href="#inicio" aria-label="Autos R, volver al inicio"><span>Autos</span><strong>R</strong></a>
+      <p>Compra y venta de vehículos con asesoría clara.</p>
+      <div class="pienlaces">
+        <a href="legal.html#aviso">Aviso legal</a>
+        <a href="legal.html#privacidad">Política de privacidad</a>
+        <a href="legal.html#cookies">Política de cookies</a>
+        <a href="https://business.google.com/" target="_blank" rel="noopener noreferrer" id="fichagoogle">Conectar ficha de Google</a>
+      </div>
+    </div>
+    <div class="contenedor piefinal"><span>© <span id="anioactual">2026</span> Autos R. Todos los derechos reservados.</span><a href="#inicio">Volver al inicio</a></div>
+  </footer>
+
+  <a class="flotante enlacowhatsapp" id="whatsappflotante" href="#contacto" aria-label="Escribir a Autos R por WhatsApp">WhatsApp</a>
+
+  <aside class="cookie" id="avisocookies" aria-label="Aviso de cookies" hidden>
+    <div class="cookiecontenido">
+      <div><strong>Tu privacidad importa.</strong><p>Usamos almacenamiento local para recordar tu decisión. La medición de visitas solo se activa si aceptas.</p></div>
+      <div class="cookieacciones">
+        <button class="boton botonprincipal" id="aceptarcookies" type="button">Aceptar</button>
+        <button class="boton botonterciario" id="rechazarcookies" type="button">Rechazar</button>
+      </div>
+    </div>
+  </aside>
+
+  <dialog class="dialogo" id="detalle" aria-labelledby="nombredetalle">
+    <div class="dialogocuerpo">
+      <div class="dialogocabecera">
+        <div><p class="dialogomarca">Autos R</p><h2 id="nombredetalle">Detalle del vehículo</h2></div>
+        <button class="cerrar" id="cerrardetalle" type="button" aria-label="Cerrar detalle">Cerrar</button>
+      </div>
+      <div class="detallogrilla">
+        <div class="detallemedia">
+          <div class="galeria" id="galeria">
+            <img id="galeriafoto" src="" alt="" decoding="async" hidden>
+            <p class="galeriavacia" id="galeriavacia">Este vehículo todavía no tiene fotografías cargadas.</p>
+          </div>
+          <div class="galeriacontroles" id="galeriacontroles" hidden>
+            <button class="botonterciario" id="anterior" type="button" aria-label="Ver foto anterior">Anterior</button>
+            <span id="posicionfoto" aria-live="polite"></span>
+            <button class="botonterciario" id="siguiente" type="button" aria-label="Ver foto siguiente">Siguiente</button>
+          </div>
+          <video id="videodetalle" controls preload="none" playsinline hidden aria-label="Video del vehículo"></video>
+        </div>
+        <div class="detalleinfo">
+          <p class="preciodetalle" id="preciodetalle"></p>
+          <p id="descripciondetalle"></p>
+          <div class="fichatecnica" id="fichatecnica"></div>
+          <div class="calculadora">
+            <h3>Calcula una cuota aproximada</h3>
+            <p>Simulación orientativa. La tasa no corresponde a una oferta de crédito.</p>
+            <div class="calculadoragrilla">
+              <div class="campo"><label for="cuotainicial">Cuota inicial (%)</label><input id="cuotainicial" type="number" min="0" max="90" step="1" value="20"></div>
+              <div class="campo"><label for="tasamensual">Tasa mensual de ejemplo (%)</label><input id="tasamensual" type="number" min="0" max="10" step="0.1" value="1.6"></div>
+              <div class="campo"><label for="plazo">Plazo (meses)</label><select id="plazo"><option value="12">12 meses</option><option value="24">24 meses</option><option value="36">36 meses</option><option value="48" selected>48 meses</option><option value="60">60 meses</option><option value="72">72 meses</option></select></div>
+            </div>
+            <div class="resultadofinanciacion" id="resultadofinanciacion" aria-live="polite"></div>
+          </div>
+          <a class="boton botonprincipal enlacowhatsapp" href="#contacto" id="whatsappdetalle">WhatsApp</a>
+        </div>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
