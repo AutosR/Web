@@ -404,6 +404,10 @@ button {
   min-height: 72px;
 }
 
+.cabecerainterior > .boton {
+  width: max-content;
+}
+
 .marca {
   display: inline-flex;
   align-items: baseline;
@@ -423,16 +427,25 @@ button {
 }
 
 .navegacion {
+  position: static;
+  top: auto;
+  right: auto;
+  left: auto;
   display: flex;
+  flex-direction: row;
   align-items: center;
   justify-content: center;
   gap: clamp(18px, 3vw, 42px);
+  padding: 0;
+  border-bottom: 0;
+  background: transparent;
   min-width: 0;
 }
 
 .navegacion a {
   position: relative;
   padding: 25px 0 23px;
+  border-bottom: 0;
   color: #e3e6e8;
   font-size: 14px;
   font-weight: 600;
